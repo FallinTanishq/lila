@@ -44,8 +44,9 @@ function autoplayButtons(ctrl: AnalyseCtrl): VNode {
     speeds.map(speed => {
       const active = ctrl.autoplay.getDelay() === speed.delay;
       return hl(
-        'a.button',
+        'button.button',
         {
+          attrs: { 'aria-pressed': String(active) },
           class: { active, 'button-empty': !active },
           hook: bind('click', () => ctrl.togglePlay(speed.delay), ctrl.redraw),
         },
