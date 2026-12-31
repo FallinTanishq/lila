@@ -109,6 +109,7 @@ export class BoardCtrl extends PaneCtrl {
     this.showReset(this.showReset() || !this.isDefault());
     document.body.style.setProperty(`---${prop}`, v.toString());
     document.body.classList.toggle('simple-board', this.isDefault());
+    if (prop === 'board-opacity') document.body.classList.toggle('translucent-board', v < 100);
     if (prop === 'zoom') window.dispatchEvent(new Event('resize'));
   };
 

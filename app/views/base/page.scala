@@ -108,6 +108,7 @@ object page:
             List(
               s"coords-${pref.coordsClass}" -> true,
               "simple-board" -> pref.simpleBoard,
+              "translucent-board" -> (pref.board.opacity < 100),
               "piece-letter" -> pref.pieceNotationIsLetter,
               "blind-mode" -> ctx.blind,
               "kid" -> ctx.kid.yes,

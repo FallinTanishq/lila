@@ -36,7 +36,10 @@ object embed:
     )
 
   private def bodyModifiers(using ctx: EmbedContext) = List(
-    cls := List("simple-board" -> ctx.pref.simpleBoard),
+    cls := List(
+      "simple-board" -> ctx.pref.simpleBoard,
+      "translucent-board" -> (ctx.pref.board.opacity < 100)
+    ),
     page.ui.dataSoundSet := lila.pref.SoundSet.silent.key,
     page.ui.dataAssetUrl,
     page.ui.dataAssetVersion := assetVersion.value,
