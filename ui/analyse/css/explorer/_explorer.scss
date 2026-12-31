@@ -244,6 +244,12 @@
   .games {
     width: 100%;
 
+    select {
+      margin-inline-start: 1em;
+      max-width: 50%;
+      font-size: inherit;
+    }
+
     td {
       @include padding-direction(5px, 0, 5px, 7px);
 

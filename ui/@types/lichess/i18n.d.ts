@@ -4507,6 +4507,8 @@ interface I18n {
     never: string;
     /** Never type your Lichess password on another site! */
     neverTypeYourPassword: string;
+    /** Newest first */
+    newestFirst: string;
     /** New opponent */
     newOpponent: string;
     /** New password */
@@ -4971,6 +4973,8 @@ interface I18n {
     solution: string;
     /** Sorry :( */
     sorry: string;
+    /** Sort games */
+    sortGames: string;
     /** Sound */
     sound: string;
     /** Source Code */

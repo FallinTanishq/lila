@@ -2,7 +2,19 @@ import { capitalize } from 'lib/game';
 import perfIcons from 'lib/game/perfIcons';
 import { displayLocale, numberFormat } from 'lib/i18n';
 import { licon, type LiconValue } from 'lib/licon';
-import { bind, dataIcon, type MaybeVNode, type LooseVNodes, type VNode, hl, onInsert, icon } from 'lib/view';
+import {
+  bind,
+  dataIcon,
+  type MaybeVNode,
+  type LooseVNodes,
+  type VNode,
+  hl,
+  onInsert,
+  onChange,
+  icon,
+  select,
+  option,
+} from 'lib/view';
 
 import type AnalyseCtrl from '../ctrl';
 import { view as renderConfig } from './explorerConfig';
@@ -120,12 +132,44 @@ function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: Openin
   if (!ctrl.explorer.withGames || !games.length) return null;
   const openedKey = ctrl.explorer.gameMenu();
   const isMasters = ctrl.explorer.db() === 'masters';
+  const sort = ctrl.explorer.gameSort();
+  const date = (game: OpeningGame) => String(game.month || game.year || '');
+  const score = (game: OpeningGame) => (game.winner === sort ? 1 : game.winner ? -1 : 0);
+  const sorted =
+    sort === 'default'
+      ? games
+      : games
+          .slice()
+          .sort((a, b) => (sort === 'date' ? date(b).localeCompare(date(a)) : score(b) - score(a)));
+
   return hl('table.games', [
-    hl('thead', [hl('tr', [hl('th.title', { attrs: { colspan: isMasters ? 4 : 5 } }, title)])]),
+    hl('thead', [
+      hl('tr', [
+        hl('th.title', { attrs: { colspan: isMasters ? 4 : 5 } }, [
+          title,
+          games.length > 1 &&
+            select(
+              {
+                'aria-label': i18n.site.sortGames,
+                on: onChange<typeof sort>(value => {
+                  ctrl.explorer.gameSort(value);
+                  ctrl.redraw();
+                }),
+              },
+              [
+                option('default', sort)(i18n.site.sortGames),
+                option('date', sort)(i18n.site.newestFirst),
+                option('white', sort)(i18n.site.whiteWins),
+                option('black', sort)(i18n.site.blackWins),
+              ],
+            ),
+        ]),
+      ]),
+    ]),
     hl(
       'tbody',
       moveArrowAttributes(ctrl, { fen }),
-      games.map(game =>
+      sorted.map(game =>
         openedKey === gameKey(game)
           ? gameActions(ctrl, game)
           : hl(

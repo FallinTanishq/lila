@@ -42,6 +42,7 @@ export default class ExplorerCtrl {
   failing = prop<Error | null>(null);
   hovering = prop<Hovering | null>(null);
   movesAway = prop(0);
+  gameSort = prop<'default' | 'date' | 'white' | 'black'>('default');
   gameMenu = prop<string | null>(null);
   private lastStream?: Sync<true>;
   private abortController?: AbortController;

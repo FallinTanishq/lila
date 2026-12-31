@@ -1920,6 +1920,8 @@ object I18nKey:
     val `minRatingX`: I18nKey = "minRatingX"
     val `maxRatingX`: I18nKey = "maxRatingX"
     val `recentGames`: I18nKey = "recentGames"
+    val `sortGames`: I18nKey = "sortGames"
+    val `newestFirst`: I18nKey = "newestFirst"
     val `topGames`: I18nKey = "topGames"
     val `masterDbExplanation`: I18nKey = "masterDbExplanation"
     val `dtzWithRounding`: I18nKey = "dtzWithRounding"
