@@ -4,6 +4,7 @@ import { renderVoiceBar } from 'voice';
 
 import { view as cevalView } from 'lib/ceval';
 import { dispatchChessgroundResize } from 'lib/chessgroundResize';
+import { renderMaterialDiffs } from 'lib/game/view/material';
 import { licon, type LiconValue } from 'lib/licon';
 import { addPointerListeners } from 'lib/pointer';
 import { Coords } from 'lib/prefs';
@@ -138,6 +139,20 @@ export default function (ctrl: PuzzleCtrl): VNode {
           ctrl.showEvaluation() ? [cevalView.renderCeval(ctrl), cevalView.renderPvs(ctrl)] : [],
         ),
         renderAnalyse(ctrl),
+        ctrl.mode === 'view' &&
+          ctrl.pref.showCaptured &&
+          !ctrl.blindfold() &&
+          hl(
+            'div.puzzle__material',
+            renderMaterialDiffs(
+              true,
+              ctrl.getOrientation(),
+              ctrl.node.fen,
+              false,
+              ctrl.nodeList,
+              ctrl.node.ply,
+            ),
+          ),
         feedbackView(ctrl),
       ]),
       controls(ctrl),

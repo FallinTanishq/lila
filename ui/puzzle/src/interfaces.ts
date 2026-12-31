@@ -37,6 +37,7 @@ export interface PuzzleOpts {
 
 export interface PuzzlePrefs {
   coords: Coords;
+  showCaptured: boolean;
   is3d: boolean;
   destination: boolean;
   rookCastle: boolean;

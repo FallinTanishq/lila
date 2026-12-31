@@ -93,6 +93,7 @@ final class JsonView(
   def pref(p: lila.core.pref.Pref) =
     Json.obj(
       "coords" -> p.coords,
+      "showCaptured" -> p.captured,
       "keyboardMove" -> p.keyboardMove,
       "voiceMove" -> p.voice,
       "rookCastle" -> p.rookCastle,
