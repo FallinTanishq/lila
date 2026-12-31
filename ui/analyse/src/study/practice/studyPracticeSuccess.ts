@@ -64,6 +64,7 @@ export default function (root: AnalyseCtrl, goal: Goal, nbMoves: number): boolea
       return isWinning(node, goal.cp!, root.bottomColor());
     case 'mate':
       if (node.threefold) return false;
+      if (node.tbhit) return node.tbhit.winner === root.bottomColor() ? null : false;
       if (isDrawish(node)) return false;
       if (node.pos().unwrap().isStalemate()) return false;
   }
