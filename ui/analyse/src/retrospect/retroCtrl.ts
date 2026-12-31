@@ -26,6 +26,8 @@ export interface RetroCtrl {
   onMergeAnalysisData(): void;
   completion(): [number, number];
   reset(): void;
+  hasMisses(): boolean;
+  retryMissed(): void;
   flip(): void;
   preventGoingToNextMove(): boolean;
   close(): void;
@@ -53,6 +55,8 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
   let candidateNodes: TreeNode[] = [];
   const explorerCancelPlies: number[] = [];
   let solvedPlies: number[] = [];
+  let retryPlies: Set<Ply> | undefined;
+  let missedPlies = new Set<Ply>();
   const current = prop<Retrospection | null>(null);
   const feedback = prop<Feedback>('find');
 
@@ -68,7 +72,10 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
     const colorModulo = color === 'white' ? 1 : 0;
     candidateNodes = evalSwings(
       root.mainline,
-      n => n.ply % 2 === colorModulo && !explorerCancelPlies.includes(n.ply),
+      n =>
+        n.ply % 2 === colorModulo &&
+        !explorerCancelPlies.includes(n.ply) &&
+        (!retryPlies || retryPlies.has(n.ply)),
     );
     return candidateNodes.find(n => !isPlySolved(n.ply));
   }
@@ -108,14 +115,17 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
       root.explorer
         .fetchMasterOpening(prev.node.fen)
         .then((res: OpeningData) => {
-          const cur = current()!;
+          const cur = current();
+          if (cur?.fault !== fault) return;
           const ucis: Uci[] = [];
           res.moves.forEach(m => {
             if (m.white + m.draws + m.black > 1) ucis.push(m.uci);
           });
           if (ucis.includes(fault.node.uci!)) {
             explorerCancelPlies.push(fault.node.ply);
-            setTimeout(jumpToNext, 100);
+            setTimeout(() => {
+              if (current() === cur) jumpToNext();
+            }, 100);
           } else {
             cur.openingUcis = ucis;
             current(cur);
@@ -171,13 +181,14 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
   }
 
   function onWin(): void {
-    solveCurrent();
+    solveCurrent(true);
     if (site.blindMode) jumpToNext();
     feedback('win');
     safeRedraw();
   }
 
   function onFail(): void {
+    missedPlies.add(current()!.fault.node.ply);
     feedback('fail');
     const bad = {
       node: root.node,
@@ -199,8 +210,18 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
     jumpToNext();
   }
 
-  function solveCurrent() {
-    if (current()) solvedPlies.push(current()!.fault.node.ply);
+  function solveCurrent(won = false) {
+    const ply = current()?.fault.node.ply;
+    if (ply === undefined || isPlySolved(ply)) return;
+    if (!won) missedPlies.add(ply);
+    solvedPlies.push(ply);
+  }
+
+  function restart(plies?: Set<Ply>) {
+    retryPlies = plies;
+    missedPlies = new Set();
+    solvedPlies = [];
+    jumpToNext();
   }
 
   const hideComputerLine = (node: TreeNode): boolean =>
@@ -234,10 +255,9 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
     feedback,
     isSolving,
     completion: () => [solvedPlies.length, candidateNodes.length],
-    reset() {
-      solvedPlies = [];
-      jumpToNext();
-    },
+    reset: () => restart(),
+    hasMisses: () => missedPlies.size > 0,
+    retryMissed: () => restart(missedPlies),
     flip() {
       if (root.data.game.variant.key !== 'racingKings') root.flip();
       else {

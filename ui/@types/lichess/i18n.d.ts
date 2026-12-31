@@ -4853,6 +4853,8 @@ interface I18n {
     resVsX: I18nFormat;
     /** Retry */
     retry: string;
+    /** Retry missed moves */
+    retryMissedMoves: string;
     /** Return to simul homepage */
     returnToSimulHomepage: string;
     /** Return to tournaments homepage */

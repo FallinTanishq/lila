@@ -2572,6 +2572,7 @@ object I18nKey:
     val `noMistakesFoundForBlack`: I18nKey = "noMistakesFoundForBlack"
     val `doneReviewingWhiteMistakes`: I18nKey = "doneReviewingWhiteMistakes"
     val `doneReviewingBlackMistakes`: I18nKey = "doneReviewingBlackMistakes"
+    val `retryMissedMoves`: I18nKey = "retryMissedMoves"
     val `doItAgain`: I18nKey = "doItAgain"
     val `reviewWhiteMistakes`: I18nKey = "reviewWhiteMistakes"
     val `reviewBlackMistakes`: I18nKey = "reviewBlackMistakes"

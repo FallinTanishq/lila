@@ -44,6 +44,8 @@ function doneWithMistakes({ spoken, ctrl, focusFriendlyHook }: RetroContext, pre
           : i18n.site[`doneReviewing${capitalize(ctrl.retro.color)}Mistakes`]
       }`,
     ),
+    ctrl.retro.hasMisses() &&
+      hl('button.retro-retry', focusFriendlyHook(ctrl.retro.retryMissed), i18n.site.retryMissedMoves),
     !noMistakes && hl('button.retro-again', focusFriendlyHook(ctrl.retro.reset), i18n.site.doItAgain),
     hl(
       'button.retro-flip',

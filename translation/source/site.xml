@@ -913,6 +913,7 @@ Friends playing: %2$s</string>
   <string name="noMistakesFoundForBlack">No mistakes found for black</string>
   <string name="doneReviewingWhiteMistakes">Done reviewing white's mistakes</string>
   <string name="doneReviewingBlackMistakes">Done reviewing black's mistakes</string>
+  <string name="retryMissedMoves">Retry missed moves</string>
   <string name="doItAgain">Do it again</string>
   <string name="reviewWhiteMistakes">Review white's mistakes</string>
   <string name="reviewBlackMistakes">Review black's mistakes</string>

@@ -143,6 +143,12 @@ const feedback = {
               : i18n.site[`doneReviewing${capitalize(ctrl.color)}Mistakes`],
           ),
           hl('div.choices.end', [
+            ctrl.hasMisses() &&
+              hl(
+                'button.button-link',
+                { key: 'retry', hook: bind('click', ctrl.retryMissed) },
+                i18n.site.retryMissedMoves,
+              ),
             !nothing &&
               hl(
                 'a',
