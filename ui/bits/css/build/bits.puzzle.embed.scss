@@ -1,0 +1,27 @@
+@import '../../../lib/css/embed';
+@import '../../../lib/css/component/board';
+
+body {
+  width: min(100vw, calc(100vh - 2rem));
+  margin: auto;
+}
+
+.feedback,
+.promotion:not([hidden]) {
+  @extend %flex-between;
+
+  line-height: 2rem;
+  font-size: min(4vw, 4vh, 1rem);
+}
+
+.promotion {
+  position: absolute;
+  inset: 0 0 auto;
+  background: $c-bg-box;
+  z-index: $z-link-overlay-2;
+
+  button {
+    flex: 1;
+    padding-block: 1em;
+  }
+}

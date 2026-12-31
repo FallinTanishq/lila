@@ -107,6 +107,12 @@ final class SitePages(helpers: Helpers):
                 copyMeInput(
                   s"""<iframe src="$netBaseUrl/training/frame?theme=brown&bg=dark" $args></iframe>"""
                 ),
+                p(
+                  "To let visitors solve a specific puzzle here, replace PUZZLE_ID with its five-character ID."
+                ),
+                copyMeInput(
+                  s"""<iframe src="$netBaseUrl/training/frame/PUZZLE_ID" $args></iframe>"""
+                ),
                 parameters(),
                 p("The text is automatically translated to your visitor's language.")
               )

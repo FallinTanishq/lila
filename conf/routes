@@ -167,6 +167,7 @@ GET   /$lang<\w\w\w?>/training/coordinate controllers.Coordinate.homeLang(lang: 
 GET   /training                        controllers.Puzzle.home
 GET   /training/daily                  controllers.Puzzle.daily
 GET   /training/frame                  controllers.Puzzle.frame
+GET   /training/frame/$id<\w{5}>       controllers.Puzzle.frameById(id: PuzzleId)
 GET   /training/help                   controllers.Puzzle.help
 GET   /training/export/gif/thumbnail/:id.gif controllers.Export.puzzleThumbnail(id: PuzzleId)
 GET   /training/themes                 controllers.Puzzle.themes

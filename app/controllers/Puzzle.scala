@@ -317,6 +317,11 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
               env.puzzle.jsonView(_, none, none, true)
       )
 
+  def frameById(id: PuzzleId) = Anon:
+    InEmbedContext:
+      FoundEmbed(env.puzzle.api.puzzle.find(id)): puzzle =>
+        Ok.snip(views.puzzle.embedPuzzle(puzzle)).toFuccess
+
   def frame = Anon:
     InEmbedContext:
       env.puzzle.daily.get.flatMap:
